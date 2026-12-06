@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          xcodebuild -project RedPill.xcodeproj -scheme RedPill \
+            -configuration Release -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" build
+      - name: Ad-hoc sign and zip
+        run: |
+          codesign --force --deep --sign - build/Build/Products/Release/RedPill.saver
+          codesign --verify --deep --strict build/Build/Products/Release/RedPill.saver
+          ditto -c -k --keepParent build/Build/Products/Release/RedPill.saver RedPill.saver.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RedPill-saver
+          path: RedPill.saver.zip
