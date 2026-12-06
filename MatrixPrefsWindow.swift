@@ -137,7 +137,7 @@ public class MatrixPrefsWindow: NSWindowController {
     
     // The About button takes them to a web site
     @IBAction func about(_ sender: Any) {
-        if let url = URL(string: "https://github.com/AkimoA/RedPill-2025") {
+        if let url = URL(string: "https://github.com/AkimoA/RedPill-2026-metal") {
             NSWorkspace.shared.open(url)
         }
     }
